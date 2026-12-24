@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.songuu/readtrail-mcp",
+  "title": "ReadTrail MCP (书径)",
+  "description": "Spoiler-free Chinese book trails & 50-char guarded reading memory for ReadTrail (书径).",
+  "repository": {
+    "url": "https://github.com/songuu/readtrail-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://songuu.top/",
+  "version": "1.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "readtrail-mcp",
+      "version": "1.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "READTRAIL_API_BASE_URL",
+          "description": "Public ReadTrail API base URL (defaults to https://songuu.top/readtrail-api)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "READTRAIL_WEB_SHARE_BASE_URL",
+          "description": "Canonical ReadTrail web base URL (defaults to https://songuu.top)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "READTRAIL_ACCESS_TOKEN",
+          "description": "Optional read-only Bearer token for get_my_reading_memory (4 public tools need no login)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
