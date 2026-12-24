@@ -7,7 +7,10 @@
   <a href="https://pypi.org/project/readtrail-mcp/"><img src="https://img.shields.io/pypi/dm/readtrail-mcp?color=10b981&label=PyPI%20Downloads" alt="PyPI Downloads" /></a>
   <a href="https://github.com/songuu/readtrail-mcp/releases"><img src="https://img.shields.io/github/v/release/songuu/readtrail-mcp?color=38bdf8&label=Android%20%2F%20E-Ink" alt="GitHub Release" /></a>
   <a href="https://github.com/songuu/readtrail-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+  <a href="https://glama.ai/mcp/servers/songuu/readtrail-mcp"><img src="https://glama.ai/mcp/servers/songuu/readtrail-mcp/badge" alt="ReadTrail MCP server on Glama" /></a>
 </p>
+
+> Browse tools, check quality score, or test online with MCP Inspector on the [Glama MCP Server listing](https://glama.ai/mcp/servers/songuu/readtrail-mcp).
 
 # ReadTrail MCP Server (`readtrail-mcp`)
 
