@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="assets/social-preview.png" alt="ReadTrail MCP Server — Spoiler-Free Chinese Book Discovery & Guarded Reading Memory" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/readtrail-mcp/"><img src="https://img.shields.io/pypi/v/readtrail-mcp?color=8b5cf6&label=PyPI" alt="PyPI Version" /></a>
+  <a href="https://pypi.org/project/readtrail-mcp/"><img src="https://img.shields.io/pypi/dm/readtrail-mcp?color=10b981&label=PyPI%20Downloads" alt="PyPI Downloads" /></a>
+  <a href="https://github.com/songuu/readtrail-mcp/releases"><img src="https://img.shields.io/github/v/release/songuu/readtrail-mcp?color=38bdf8&label=Android%20%2F%20E-Ink" alt="GitHub Release" /></a>
+  <a href="https://github.com/songuu/readtrail-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+</p>
+
 # ReadTrail MCP Server (`readtrail-mcp`)
 
 > **书径 ReadTrail 官方只读 MCP Server & 公开 Releases 仓库** — 把经人工核验的无剧透中文书目路线（95 本经典 / 165 条无剧透对照边）与你的个人阅读问题线，作为受五条红线保护的可信记忆层接入 **Claude Desktop、Cursor、Cherry Studio** 等 AI 客户端。  
@@ -43,7 +54,7 @@
 
 ## 5 分钟快速接入 / Quick Setup
 
-### 方式一：`uvx readtrail-mcp`（推荐 · 发布至 PyPI 后零配置运行）
+### 方式一：`uvx readtrail-mcp`（推荐 · 已上架 PyPI 与官方 MCP Registry，一行零配置运行）
 
 适用于 **Claude Desktop**（`claude_desktop_config.json`）、**Cursor**（`.cursor/mcp.json`）或 **Cherry Studio**（设置 → MCP 服务器 → STDIO）：
 
@@ -62,7 +73,7 @@
 }
 ```
 
-### 方式二：直接从本仓库本地运行（无需等待 PyPI 发布）
+### 方式二：克隆本仓库本地运行（适合二次开发与调试）
 
 ```json
 {
@@ -87,11 +98,11 @@
 
 ```powershell
 # 运行单元测试
-python -m pytest packages/readtrail-mcp/test_mcp_server.py -v
+python -m pytest test_mcp_server.py -v
 
-# 构建标准 PyPI wheel & sdist（发布前本地验证）
+# 构建标准 PyPI wheel & sdist
 python -m pip install --upgrade build
-python -m build packages/readtrail-mcp
+python -m build .
 ```
 
 完整中文图文教程见：[https://songuu.top/guides/readtrail-mcp-claude-cursor-cherry-studio](https://songuu.top/guides/readtrail-mcp-claude-cursor-cherry-studio)
