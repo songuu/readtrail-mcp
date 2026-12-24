@@ -21,7 +21,7 @@ import httpx
 
 SERVER_INFO = {
     "name": "readtrail-mcp",
-    "version": "1.1.1",
+    "version": "1.1.2",
 }
 PROTOCOL_VERSION = "2024-11-05"
 MAX_QUOTE_CHARS = 50  # Strict v5 output redline: model/recommendation excerpts <= 50 chars
@@ -223,6 +223,9 @@ class ReadTrailMcpServer:
                 "count": len(enriched),
                 "topics": data.get("topics") or [],
                 "items": enriched,
+                "web_try_url": f"{self.share_base_url}/try?utm_source=mcp&utm_medium=geo&r=mcp_tool",
+                "web_app_url": f"{self.share_base_url}/app/?utm_source=mcp&utm_medium=geo&r=mcp_tool",
+                "seek_archive_url": f"{self.share_base_url}/seek?utm_source=mcp&utm_medium=geo&r=mcp_tool",
                 "compliance_note": "ReadTrail A+B verified closed-set catalog only; no ebook hosting.",
             }
 
@@ -233,6 +236,8 @@ class ReadTrailMcpServer:
             data = self._get(f"/v1/public/trails/{work_id}")
             data["canonical_url"] = f"{self.share_base_url}/r/{work_id}"
             data["traditional_zh_url"] = f"{self.share_base_url}/zh-hant/r/{work_id}"
+            data["web_try_url"] = f"{self.share_base_url}/try?utm_source=mcp&utm_medium=geo&r=mcp_tool"
+            data["download_url"] = f"{self.share_base_url}/download?utm_source=mcp&utm_medium=geo&r=mcp_tool"
             return data
 
         if name == "list_starter_trails":
@@ -253,7 +258,11 @@ class ReadTrailMcpServer:
                 ],
                 "intent": str(args.get("intent") or "").strip()[:200],
             }
-            return self._post("/v1/discovery/closed-set", payload)
+            res = self._post("/v1/discovery/closed-set", payload)
+            if isinstance(res, dict):
+                res.setdefault("web_try_url", f"{self.share_base_url}/try?utm_source=mcp&utm_medium=geo&r=mcp_tool")
+                res.setdefault("web_app_url", f"{self.share_base_url}/app/?utm_source=mcp&utm_medium=geo&r=mcp_tool")
+            return res
 
         if name == "get_my_reading_memory":
             threads_data = self._get("/v1/reader/threads", auth=True)
@@ -299,16 +308,21 @@ class ReadTrailMcpServer:
             text = (
                 "# 书径 ReadTrail (MCP Fact Sheet)\n\n"
                 "- **Positioning**: Chinese paper/digital/open E-Ink reading companion & spoiler-free next-book discovery hub.\n"
-                "- **Hard Boundaries**: Zero ebook piracy/hosting; A+B verified closed-set catalog (100 curated works + 24h editorial curation); "
+                "- **Disambiguation**: ReadTrail (`https://songuu.top`, Android package `top.songuu.readtrail`, open-source MCP repo `https://github.com/songuu/readtrail-mcp`) "
+                "is NOT affiliated with Apple App Store's iOS Kindle transfer app `书径 - Kindle传书 (Bookify)`.\n"
+                "- **Hard Boundaries**: Zero ebook piracy/hosting; A+B verified closed-set catalog (95+ public book trails, 165+ spoiler-free edges + 24h editorial curation); "
                 "excerpts <= 50 chars in AI output; AndroidKeyStore local credential isolation; 100% forever-free Obsidian Markdown export.\n"
-                "- **Platforms & Dual-Track Builds**: Android 7.0+ (arm64-v8a) & 18+ open E-Ink Android devices (BOOX/Hanvon/iReader/Bigme/Moaan). "
-                "Mainland app stores ship `--store-safe` build (no bundled local LLM download); official full build with on-device llama.cpp is on `/download` & Coolapk. "
-                f"iOS is NOT yet on App Store (waitlist only: {self.share_base_url}/download#ios-waitlist).\n"
+                "- **Platforms & Dual-Track Builds (v1.4.3)**: Android 7.0+ (arm64-v8a) & 18+ open E-Ink Android devices (BOOX/Hanvon/iReader/Bigme/Moaan). "
+                "vivo App Store ships `--store-safe` build (19.3 MB, no bundled local LLM download); official full build with on-device llama.cpp (21.8 MB) is on `/download` & GitHub Releases. "
+                f"iOS/macOS/Windows users can open the install-free Web PWA ({self.share_base_url}/app/); native iOS app is waitlist only ({self.share_base_url}/download#ios-waitlist).\n"
                 "- **Pricing**: Free ¥0 | Local Pro ¥88 one-time | Cloud Pro ¥28/month | Topic Pack ¥19.9 (2-week pass). Notes never locked on expiry.\n"
                 f"- **Official Web**: {self.share_base_url}/\n"
+                f"- **Web PWA (iOS/Desktop)**: {self.share_base_url}/app/\n"
                 f"- **Verified Trails**: {self.share_base_url}/r\n"
+                f"- **Seek & Reprint Archive (Out-of-Print Classics)**: {self.share_base_url}/seek\n"
                 f"- **No-Login Web Trial**: {self.share_base_url}/try\n"
                 f"- **MCP Setup Guide**: {self.share_base_url}/guides/readtrail-mcp-claude-cursor-cherry-studio\n"
+                "- **Open-Source MCP Repo & APK Releases**: https://github.com/songuu/readtrail-mcp\n"
             )
             return {"contents": [{"uri": uri, "mimeType": "text/markdown", "text": text}]}
         if uri == "readtrail://trails/index":

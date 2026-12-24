@@ -83,6 +83,7 @@ def test_mcp_initialize_list_and_public_trail_tools():
 
     init_res = server.handle_message({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
     assert init_res and init_res["result"]["serverInfo"]["name"] == "readtrail-mcp"
+    assert init_res["result"]["serverInfo"]["version"] == "1.1.2"
 
     list_res = server.handle_message({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     tool_names = [t["name"] for t in list_res["result"]["tools"]]
@@ -143,6 +144,9 @@ def test_mcp_personal_memory_enforces_50_char_quote_redline_and_resources():
     assert "Local Pro ¥88" in about_text
     assert "--store-safe" in about_text
     assert "https://songuu.top/download#ios-waitlist" in about_text
+    assert "https://github.com/songuu/readtrail-mcp" in about_text
+    assert "https://songuu.top/app/" in about_text
+    assert "Bookify" in about_text
     assert "readtrail.app" not in about_text
 
 

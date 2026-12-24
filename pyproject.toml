@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "readtrail-mcp"
-version = "1.1.1"
+version = "1.1.2"
 description = "Read-only, closed-set anti-hallucination MCP server for ReadTrail (书径): Chinese paper/E-Ink/WeRead book trails and 50-char guarded reading memory."
 readme = "README.md"
 license = "MIT"
