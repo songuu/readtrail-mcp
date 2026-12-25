@@ -21,11 +21,12 @@
 
 ### 快捷入口 / Quick Links
 
+- 🗓️ **书径 2026 年度阅读报告 & 双人阅读合盘（三版限定装帧 · 端侧计算）**：[https://songuu.top/y](https://songuu.top/y)
 - 🌐 **官网与 95 条核验书径目录**：[https://songuu.top/r](https://songuu.top/r)
 - ⚡ **免登录在线找书试用**：[https://songuu.top/try](https://songuu.top/try)
 - 📱 **Web 网页版（iOS / 桌面免安装 PWA）**：[https://songuu.top/app/](https://songuu.top/app/)
-- 📥 **Android / 开放墨水屏 App 下载（v1.4.3 · vivo 应用商店已上架）**：[https://songuu.top/download](https://songuu.top/download) ｜ [GitHub Releases](https://github.com/songuu/readtrail-mcp/releases)
-- 📦 **PyPI 包（`uvx readtrail-mcp`）**：[https://pypi.org/project/readtrail-mcp/](https://pypi.org/project/readtrail-mcp/)
+- 📥 **Android / 开放墨水屏 App 下载（v1.5.0 · vivo 应用商店已上架）**：[https://songuu.top/download](https://songuu.top/download) ｜ [GitHub Releases](https://github.com/songuu/readtrail-mcp/releases)
+- 📦 **PyPI 包（`uvx readtrail-mcp`）**：[https://pypi.org/project/readtrail-mcp/](https://pypi.org/project/readtrail-mcp/) ｜ [Glama MCP](https://glama.ai/mcp/servers/songuu/readtrail-mcp)
 - 🔍 **绝版冷门好书寻书与求再版档案**：[https://songuu.top/seek](https://songuu.top/seek)
 
 ---
